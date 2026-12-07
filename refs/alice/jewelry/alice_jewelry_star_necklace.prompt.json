@@ -1,0 +1,13 @@
+{
+  "character": "Alice",
+  "kind": "jewelry_spec",
+  "form": "配饰规格",
+  "note_zh": "金色星星项链六视角：细金链配立体五角星，正面折面高光、背面平整，落在锁骨下方",
+  "status": "approved_current_asset",
+  "source": "Alice角色设定手册/白艾莉角色设定手册/assets/images/accessory-necklace.png",
+  "source_page": "第 30 页 发箍与星星项链",
+  "provider": "手册终版素材（Figma 导出），原始生成提示词不在本仓",
+  "actual_size": "1536x1024",
+  "approved_at": "2026-11-14",
+  "user_judgement_zh": "用户 2026-11-14 裁定以《白艾莉角色设定手册》终版为 Alice 正典：标准版 7.5 头身、Q 版 A 2.5 头身、Q 版 B 2 头身，发色深棕黑；Q 版单独使用手册贴纸画风，不与标准版同框。"
+}
