@@ -1,0 +1,11 @@
+{
+  "character": "Alice",
+  "kind": "persona_scene_legacy",
+  "scene_zh": "阳台主视觉",
+  "status": "reference_mood_only",
+  "usage_limit_zh": "旧版场景立绘成品（手册定稿前，人物是黑发）。只取氛围、光线与水彩画风，不取脸、发色、姿势和服装。",
+  "provider": "Alice 应用旧版场景立绘，原始生成提示词不在本仓",
+  "actual_size": "2752x1536",
+  "user_judgement_zh": "用户 2026-11-16 裁定：手册定稿后旧衣柜与场景立绘继续保留在参考集和相册，但必须写明用途限制；Alice 的脸、发色和比例一律以 refs/alice/standard/ 为准。",
+  "documented_at": "2026-11-16"
+}

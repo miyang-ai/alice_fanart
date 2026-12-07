@@ -32,7 +32,15 @@ def thumb(src, name, width):
     """生成缩略图，返回相对根目录的 URL。"""
     s, d = ROOT / src, THUMBS / f'{name}.webp'
     if not d.exists() or d.stat().st_mtime < s.stat().st_mtime:
-        im = Image.open(s).convert('RGB')
+        im = Image.open(s)
+        if im.mode in ('RGBA', 'LA', 'P'):
+            # 透明底 PNG（Q 版、衣橱立绘）直接转 RGB 会变黑底，先铺白
+            im = im.convert('RGBA')
+            bg = Image.new('RGB', im.size, (255, 255, 255))
+            bg.paste(im, mask=im.split()[3])
+            im = bg
+        else:
+            im = im.convert('RGB')
         if im.width > width:
             im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
         im.save(d, 'WEBP', quality=82, method=6)
@@ -73,7 +81,10 @@ WARDROBE = [
     ('summer_cool', '夏日清凉'), ('dress_linen', '亚麻连衣裙'), ('minimal_chic', '白衬衫与阔腿裤'),
     ('jk', 'JK 制服'), ('hanfu', '汉服'), ('qipao', '旗袍'), ('evening_gown', '晚礼服'), ('punk', '朋克'),
 ]
-STYLES = [('jk', 'JK'), ('hanfu', '汉服'), ('lolita', '洛丽塔')]
+HANDBOOK_WARDROBE = [
+    ('w02_cafe', 'W-02 咖啡馆'), ('w03_desk', 'W-03 书桌'), ('w04_bedtime', 'W-04 睡前'),
+    ('w05_office', 'W-05 办公'), ('w06_outing', 'W-06 出行'), ('w07_mid_autumn', 'W-07 中秋'),
+]
 
 # ---------- 各区块 ----------
 mv_shots = [
@@ -94,7 +105,7 @@ facts = [
     ('现居', '上海徐汇衡复风貌区'),
     ('家乡', persona['hometown']),
     ('身份', '米羊科技的 AI 助理，用户平等的长期搭档与挚友'),
-    ('标志', '淡金色细发带、细金链星星吊坠，两件饰品出镜必戴'),
+    ('标志', '光面金色细发箍、细金链星星吊坠，两件饰品出镜必戴'),
 ]
 facts_html = ''.join(f'<div><dt>{k}</dt><dd>{e(v)}</dd></div>' for k, v in facts)
 traits_html = ''.join(f'<li>{e(t)}</li>' for t in persona['traits'])
@@ -107,10 +118,10 @@ scene_html = ''.join(
 wardrobe_html = ''.join(
     fig(f'refs/alice/wardrobe/wardrobe_{k}.png', f'wardrobe_{k}', 520, f'refs/alice/wardrobe/wardrobe_{k}.png', n)
     for k, n in WARDROBE)
-styles_html = ''.join(
-    fig(f'refs/alice/three_styles/alice_three_styles_{k}_reference_v3.png', f'style_{k}', 760,
-        f'refs/alice/three_styles/alice_three_styles_{k}_reference_v3.png', n)
-    for k, n in STYLES)
+handbook_html = ''.join(
+    fig(f'refs/alice/wardrobe_handbook/alice_wardrobe_{k}.png', f'hb_{k}', 520,
+        f'refs/alice/wardrobe_handbook/alice_wardrobe_{k}.png', n)
+    for k, n in HANDBOOK_WARDROBE)
 
 friend_cards = []
 for f in friends:
@@ -170,9 +181,9 @@ docs_html = ''.join(
     f'<a class="doc" href="{h}"><b>{e(t)}</b><span>{e(s)}</span></a>' for t, s, h in docs)
 
 cover = thumb('outputs/2026-10-01_readme_cover_Alice二创封面/alice_luoxiaoshan_readme_cover_v1.png', 'cover', 1400)
-chibi2 = thumb('refs/alice/chibi/alice_chibi_wardrobe_concepts_v2.png', 'chibi_wardrobe', 1000)
 sheet = thumb('refs/alice/ref_sheets/ref_sheet_alice.jpg', 'ref_sheet', 1400)
-chibi = thumb('refs/alice/chibi/alice_chibi_reference_sheet_v2.png', 'chibi_sheet', 1000)
+chibi_a = thumb('refs/alice/chibi_a/alice_chibi_a_front.png', 'chibi_a_front', 700)
+chibi_b = thumb('refs/alice/chibi_b/alice_chibi_b_front.png', 'chibi_b_front', 700)
 mv_main = thumb(f'{MV_DIR}/预览/mv_sheet.jpg', 'mv_sheet', 1200)
 
 PAGE = '''<!doctype html>
@@ -181,7 +192,7 @@ PAGE = '''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alice Fanart · 白艾莉与洛小山二创素材库</title>
-<meta name="description" content="Alice（白艾莉）、她的朋友们与洛小山的二创素材库：人物资料、三视图、衣橱、成图案例、像素 MV。">
+<meta name="description" content="Alice（白艾莉）、她的朋友们与洛小山的二创素材库：人物资料、四视图、衣橱、成图案例、像素 MV。">
 <meta property="og:title" content="Alice Fanart · 二创素材库">
 <meta property="og:image" content="site/thumbs/cover.webp">
 <link rel="icon" href="site/thumbs/friend_researcher.webp">
@@ -237,22 +248,23 @@ PAGE = '''<!doctype html>
     <div>
       <dl class="facts">__FACTS__</dl>
       <ul class="tags">__TRAITS__</ul>
-      <p class="note">三视图提供脸型、身体结构、比例与表情；场景图提供气质与构图。</p>
+      <p class="note">标准版四视图提供脸型、发色、身体结构与 7.5 头身比例；Q 版 A、Q 版 B 分别锁 2.5 头身和 2 头身。</p>
     </div>
-    <figure class="sheet"><a class="zoom" href="refs/alice/ref_sheets/ref_sheet_alice.jpg"><img src="__SHEET__" alt="Alice 三视图与十个表情" loading="lazy"></a><figcaption><b>官方设定表</b><span>基础内衣正面、侧面、背面与 10 个表情</span></figcaption></figure>
+    <figure class="sheet"><a class="zoom" href="refs/alice/ref_sheets/ref_sheet_alice.jpg"><img src="__SHEET__" alt="Alice 标准版四视图" loading="lazy"></a><figcaption><b>标准版四视图</b><span>7.5 头身 · 正面、四分之三侧、侧面、背面</span></figcaption></figure>
   </div>
   <div class="grid g4 scenes">__SCENES__</div>
   <div class="grid g2 chibi">
-    <figure><a class="zoom" href="refs/alice/chibi/alice_chibi_reference_sheet_v2.png" aria-label="查看大图：Q 版设定图"><img src="__CHIBI__" alt="Alice Q 版设定图" loading="lazy"></a><figcaption><b>Q 版设定图</b><span>像素 MV 的角色依据</span></figcaption></figure>
-    <figure><a class="zoom" href="refs/alice/chibi/alice_chibi_wardrobe_concepts_v2.png" aria-label="查看大图：Q 版衣橱概念"><img src="__CHIBI2__" alt="Alice Q 版衣橱概念图" loading="lazy"></a><figcaption><b>Q 版衣橱概念</b></figcaption></figure>
+    <figure><a class="zoom" href="refs/alice/chibi_a/alice_chibi_a_front.png" aria-label="查看大图：Q 版 A"><img src="__CHIBI_A__" alt="Alice Q 版 A" loading="lazy"></a><figcaption><b>Q 版 A</b><span>2.5 头身</span></figcaption></figure>
+    <figure><a class="zoom" href="refs/alice/chibi_b/alice_chibi_b_front.png" aria-label="查看大图：Q 版 B"><img src="__CHIBI_B__" alt="Alice Q 版 B" loading="lazy"></a><figcaption><b>Q 版 B</b><span>2 头身</span></figcaption></figure>
   </div>
 </section>
 
 <section id="wardrobe" class="block">
-  <div class="head"><h2>衣橱</h2><p>十六套穿搭，每套都是一张可直接垫图的参考。默认穿搭是大地色休闲：奶油色针织上衣、鼠尾草绿开衫、卡其九分裤、深棕乐福鞋，不穿高跟鞋。</p></div>
+  <div class="head"><h2>衣橱</h2><p>手册衣柜六套，加旧衣橱按现行形象重绘的十六套，每套都是一张可直接垫图的参考。默认穿搭是 W-01 居家针织：奶油色落肩毛衣、赭玫色长半裙、奶油色蝴蝶结平底鞋，不穿高跟鞋。</p></div>
+  <h3 class="sub">手册衣柜</h3>
+  <div class="grid g4">__HANDBOOK__</div>
+  <h3 class="sub">重绘衣橱</h3>
   <div class="grid g4">__WARDROBE__</div>
-  <h3 class="sub">三种风格参考</h3>
-  <div class="grid g3">__STYLES__</div>
 </section>
 
 <section id="friends" class="block">
@@ -305,8 +317,8 @@ rep = {
     '__OUTFITS__': outfit_links, '__MV_README__': url(f'{MV_DIR}/README.md'),
     '__MV_PROMPTS__': blob(f'{MV_DIR}/素材库/03_提示词/提示词.md'), '__MV_LIB__': tree(f'{MV_DIR}/素材库'),
     '__MV_SHOTS__': mv_html, '__PERSONA__': url('refs/alice/persona.json'), '__FACTS__': facts_html,
-    '__TRAITS__': traits_html, '__SHEET__': sheet, '__SCENES__': scene_html, '__CHIBI__': chibi, '__CHIBI2__': chibi2,
-    '__WARDROBE__': wardrobe_html, '__STYLES__': styles_html, '__FRIENDS__': friends_html,
+    '__TRAITS__': traits_html, '__SHEET__': sheet, '__SCENES__': scene_html, '__CHIBI_A__': chibi_a, '__CHIBI_B__': chibi_b,
+    '__WARDROBE__': wardrobe_html, '__HANDBOOK__': handbook_html, '__FRIENDS__': friends_html,
     '__OUTPUTS__': outputs_html, '__LXS_PROMPTS__': blob('refs/luoxiaoshan/原始提示词存档.md'),
     '__LXS__': lxs_html, '__DOCS__': docs_html,
 }
