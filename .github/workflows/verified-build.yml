@@ -1,0 +1,84 @@
+name: Artbook site build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verified-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Build and verify
+        shell: bash
+        run: |
+          python -m pip install 'Pillow>=11,<13'
+          python scripts/build_site.py
+          test -s index.html
+          test -s site/style.css
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          thumbs = list(Path('site/thumbs').glob('*.webp'))
+          if not thumbs:
+              raise SystemExit('Missing thumbnails')
+          for path in thumbs:
+              with Image.open(path) as image:
+                  image.verify()
+          PY
+      - name: Record build provenance
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil
+          from datetime import datetime, timezone
+
+          out = pathlib.Path(os.environ['RUNNER_TEMP']) / 'verified-build'
+          out.mkdir()
+          files = {}
+          root = pathlib.Path.cwd()
+          for source in ['index.html', 'site']:
+              path = pathlib.Path(source)
+              candidates = sorted(path.rglob('*')) if path.is_dir() else [path]
+              count = 0
+              for item in candidates:
+                  if not item.is_file() or item.suffix == '.map' or any(part.startswith('.') for part in item.parts):
+                      continue
+                  if item.is_symlink() or item.resolve() != root / item or item.suffix.lower() in ('.pem', '.key', '.pfx', '.p12'):
+                      raise SystemExit('Unsafe build entry')
+                  destination = out / item
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copyfile(item, destination)
+                  with destination.open('rb') as stream:
+                      files[item.as_posix()] = hashlib.sha256(stream.read()).hexdigest()
+                  count += 1
+              if not count:
+                  raise SystemExit('Empty build output: ' + source)
+          manifest = dict(repository_id=int(os.environ['GITHUB_REPOSITORY_ID']),
+                          sha=os.environ['GITHUB_SHA'], run_id=int(os.environ['GITHUB_RUN_ID']),
+                          attempt=int(os.environ['GITHUB_RUN_ATTEMPT']),
+                          created_at=datetime.now(timezone.utc).isoformat(), files=files)
+          (out / 'BUILD.json').write_text(json.dumps(manifest, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+          PY
+      - name: Save verified build
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: build-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/verified-build/
+          if-no-files-found: error
+          retention-days: 14
