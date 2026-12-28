@@ -1,0 +1,23 @@
+{
+  "character": "Alice",
+  "kind": "chibi_turnaround",
+  "form": "Q 版 B 2 头身",
+  "note_zh": "正面；头部约占总高 50%，头与头下身体 1:1；用于贴纸与小幅表情",
+  "status": "approved_current_asset",
+  "source": "Alice角色设定手册/白艾莉角色设定手册/assets/images/p12-imgImage5.png",
+  "source_page": "第 14 页 Q 版 B · 2 头身四视图",
+  "provider": "手册终版素材（Figma 导出），原始生成提示词不在本仓",
+  "actual_size": "1064x1568",
+  "approved_at": "2026-11-14",
+  "user_judgement_zh": "用户 2026-11-14 裁定以《白艾莉角色设定手册》终版为 Alice 正典：标准版 7.5 头身、Q 版 A 2.5 头身、Q 版 B 2 头身，发色深棕黑；Q 版单独使用手册贴纸画风，不与标准版同框。",
+  "supersedes_in_branding": "outputs/2026-10-30_alice_character_sheet_Alice角色设定补全/alice_chibi_sheet_v1.png",
+  "display_size_zh": "2026-11-17：与同版另外三张收成同一画布，人物高度对齐并居中，相册里同一版四张等大展示。正面未重采样，其余视角只做等比缩放。",
+  "hair_unify_zh": "2026-12-07 用户确认：Q 版 A、Q 版 B 统一为同一棕色系发色（主体约 #4d3833~#543e37，色相约 10，中性偏暖不发红）。只改头发像素，其余与手册原图逐像素一致",
+  "hair_unify_source_in_branding": "outputs/2026-12-07_alice_chibi_hair_Alice_Q版发色统一/alice_chibi_b_front_recolor_v3.png",
+  "hair_unify_backup_in_branding": "outputs/2026-12-07_alice_chibi_hair_Alice_Q版发色统一/旧版正典备份_发色统一前/alice_chibi_b_front_old.png",
+  "hair_unify_approved_at": "2026-12-07",
+  "hair_black_zh": "2026-12-07 用户确认：Alice 全系发色改为图 1 的黑（候选 C2，在图 1 基础上略带棕黑）。只改头发像素，尺寸与清晰度不变，脸、发型、服装、构图与改前逐像素一致",
+  "hair_black_source": "头发蒙版调色 C2（亮度中位数压向 60，色度比 R1.17 G0.95 B0.88）",
+  "hair_black_backup_in_branding": "outputs/2026-12-07_alice_hair_Alice全系发色改黑/旧版正典备份_改黑前/refs/alice/chibi_b/alice_chibi_b_front.png",
+  "hair_black_approved_at": "2026-12-07"
+}

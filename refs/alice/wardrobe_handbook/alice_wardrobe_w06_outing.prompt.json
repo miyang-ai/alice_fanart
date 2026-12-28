@@ -1,0 +1,18 @@
+{
+  "character": "Alice",
+  "kind": "wardrobe",
+  "form": "标准版 7.5 头身",
+  "note_zh": "W-06 出行：薄荷色棉麻连衣裙，短袖，长到小腿",
+  "status": "approved_current_asset",
+  "source": "Alice角色设定手册/白艾莉角色设定手册/assets/images/p21-img24.png",
+  "source_page": "第 21 页 日常衣柜",
+  "provider": "手册终版素材（Figma 导出），原始生成提示词不在本仓",
+  "actual_size": "1024x1536",
+  "approved_at": "2026-11-14",
+  "user_judgement_zh": "用户 2026-11-14 裁定以《白艾莉角色设定手册》终版为 Alice 正典：标准版 7.5 头身、Q 版 A 2.5 头身、Q 版 B 2 头身，发色深棕黑；Q 版单独使用手册贴纸画风，不与标准版同框。",
+  "supersedes_in_branding": "outputs/2026-11-08_alice_wardrobe_chibi_Alice换装与Q版统一/alice_wardrobe_w06_v1.png",
+  "hair_black_zh": "2026-12-07 用户确认：Alice 全系发色改为图 1 的黑（候选 C2，在图 1 基础上略带棕黑）。只改头发像素，尺寸与清晰度不变，脸、发型、服装、构图与改前逐像素一致",
+  "hair_black_source": "头发蒙版调色 C2（亮度中位数压向 60，色度比 R1.17 G0.95 B0.88）",
+  "hair_black_backup_in_branding": "outputs/2026-12-07_alice_hair_Alice全系发色改黑/旧版正典备份_改黑前/refs/alice/wardrobe_handbook/alice_wardrobe_w06_outing.png",
+  "hair_black_approved_at": "2026-12-07"
+}

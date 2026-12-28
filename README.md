@@ -11,8 +11,10 @@ Alice（白艾莉）、她的朋友们与洛小山的二创素材库：人物资
 ## 认识 Alice
 
 - 人物资料：[`refs/alice/persona.json`](refs/alice/persona.json)（2000 年 4 月 8 日出生、26 岁、ISFJ；现居上海徐汇衡复太原路）
-- 三视图与表情：[`refs/alice/ref_sheets/ref_sheet_alice.jpg`](refs/alice/ref_sheets/ref_sheet_alice.jpg)（基础内衣正面、侧面、背面 + 10 个表情）
-- 三视图提供脸型、身体结构、比例与表情；场景图提供气质与构图。
+- 标准版四视图：[`refs/alice/standard/`](refs/alice/standard/)（7.5 头身，正面、四分之三侧、侧面、背面），拼图版在 [`refs/alice/ref_sheets/ref_sheet_alice.jpg`](refs/alice/ref_sheets/ref_sheet_alice.jpg)
+- Q 版：[`refs/alice/chibi_a/`](refs/alice/chibi_a/)（2.5 头身）与 [`refs/alice/chibi_b/`](refs/alice/chibi_b/)（2 头身），贴纸画风
+- 来自《白艾莉角色设定手册》终版：8 个表情、6 个姿势、首饰规格、手册衣柜 W-02 到 W-07
+- 四视图提供脸型、发色、身体结构与比例；场景图提供气质与构图，其中 `persona/` 场景立绘是旧版黑发，只取氛围与画风。
 
 ## 她的朋友们
 
@@ -32,7 +34,7 @@ Alice 有十三位虚构朋友，完整小传、生日、MBTI 与参考图都在
 
 ```
 refs/
-  alice/          Alice 完整人设、设定表、三视图、16 套衣柜、场景立绘、Q 版与迷你少女设定
+  alice/          Alice 完整人设、标准版与 Q 版四视图、表情、姿势、首饰、手册衣柜、16 套重绘衣柜、场景立绘
   luoxiaoshan/    洛小山形象、成品案例、道具与画风锚点、原始提示词存档
   alice_friends/  Alice 的十三位虚构朋友
   logo/           米羊科技 Logo
@@ -46,14 +48,14 @@ scripts/          可选的生图网关脚本；build_site.py 生成在线首页
 ## 使用
 
 1. 阅读 [`docs/垫图逻辑.md`](docs/垫图逻辑.md)，了解 Alice 的身份锁、画风锚定和提示词写法。
-2. 从 `refs/alice/` 选参考图（设定表加一套衣柜穿搭），在提示词里逐张说明每张参考图的用途。
+2. 从 `refs/alice/` 选参考图（标准版或 Q 版四视图加一套衣柜穿搭），在提示词里逐张说明每张参考图的用途。
 3. 用你习惯的生图工具垫图生成，例如 Cursor 内置的 `GenerateImage`，或使用 `scripts/gen_via_gateway.py` 调用米羊网关：
 
    ```bash
    cp .env.example .env     # 填入 MIYANG_API_KEY，可在 https://miyang.cn/console/keys 创建
    python3 scripts/gen_via_gateway.py \
      --prompt-file prompt.txt \
-     --ref refs/alice/ref_sheets/ref_sheet_alice.jpg \
+     --ref refs/alice/standard/alice_standard_front.png \
      --ref refs/alice/wardrobe/wardrobe_smart_casual.png \
      --out outputs/2026-10-01_demo/alice_demo_v1.png
    ```
@@ -66,7 +68,7 @@ scripts/          可选的生图网关脚本；build_site.py 生成在线首页
 
 - 每次都从 `refs/` 的参考图出发，不把生成结果当作下一次的参考。
 - 关键外貌写进提示词作为身份锁，参考图只负责脸和体型。
-- Alice 须穿着完整得体的服装，衣物从 `refs/alice/wardrobe/` 选择。
+- Alice 须穿着完整得体的服装，衣物从 `refs/alice/wardrobe_handbook/` 与 `refs/alice/wardrobe/` 选择；手册默认穿搭 W-01 的落肩领口是唯一例外，细则见垫图逻辑第三节。
 
 ## 许可
 
